@@ -1,0 +1,302 @@
+[
+  {
+    "id": "CVE-2024-0001",
+    "summary": "Cross-site scripting in component 1.",
+    "cvss": 5.1,
+    "cwe": "CWE-79"
+  },
+  {
+    "id": "CVE-2024-0002",
+    "summary": "Remote code execution in component 2.",
+    "cvss": 6.2,
+    "cwe": "CWE-502"
+  },
+  {
+    "id": "CVE-2024-0003",
+    "summary": "Hardcoded credentials in component 3.",
+    "cvss": 7.3,
+    "cwe": "CWE-798"
+  },
+  {
+    "id": "CVE-2024-0004",
+    "summary": "Path traversal in component 4.",
+    "cvss": 8.4,
+    "cwe": "CWE-22"
+  },
+  {
+    "id": "CVE-2024-0005",
+    "summary": "SSRF in HTTP client in component 5.",
+    "cvss": 9.5,
+    "cwe": "CWE-918"
+  },
+  {
+    "id": "CVE-2024-0006",
+    "summary": "Authentication bypass in component 6.",
+    "cvss": 4.0,
+    "cwe": "CWE-287"
+  },
+  {
+    "id": "CVE-2024-0007",
+    "summary": "SQL injection vulnerability in component 7.",
+    "cvss": 5.1,
+    "cwe": "CWE-89"
+  },
+  {
+    "id": "CVE-2024-0008",
+    "summary": "Cross-site scripting in component 8.",
+    "cvss": 6.2,
+    "cwe": "CWE-79"
+  },
+  {
+    "id": "CVE-2024-0009",
+    "summary": "Remote code execution in component 9.",
+    "cvss": 7.3,
+    "cwe": "CWE-502"
+  },
+  {
+    "id": "CVE-2024-0010",
+    "summary": "Hardcoded credentials in component 10.",
+    "cvss": 8.4,
+    "cwe": "CWE-798"
+  },
+  {
+    "id": "CVE-2024-0011",
+    "summary": "Path traversal in component 11.",
+    "cvss": 9.5,
+    "cwe": "CWE-22"
+  },
+  {
+    "id": "CVE-2024-0012",
+    "summary": "SSRF in HTTP client in component 12.",
+    "cvss": 4.0,
+    "cwe": "CWE-918"
+  },
+  {
+    "id": "CVE-2024-0013",
+    "summary": "Authentication bypass in component 13.",
+    "cvss": 5.1,
+    "cwe": "CWE-287"
+  },
+  {
+    "id": "CVE-2024-0014",
+    "summary": "SQL injection vulnerability in component 14.",
+    "cvss": 6.2,
+    "cwe": "CWE-89"
+  },
+  {
+    "id": "CVE-2024-0015",
+    "summary": "Cross-site scripting in component 15.",
+    "cvss": 7.3,
+    "cwe": "CWE-79"
+  },
+  {
+    "id": "CVE-2024-0016",
+    "summary": "Remote code execution in component 16.",
+    "cvss": 8.4,
+    "cwe": "CWE-502"
+  },
+  {
+    "id": "CVE-2024-0017",
+    "summary": "Hardcoded credentials in component 17.",
+    "cvss": 9.5,
+    "cwe": "CWE-798"
+  },
+  {
+    "id": "CVE-2024-0018",
+    "summary": "Path traversal in component 18.",
+    "cvss": 4.0,
+    "cwe": "CWE-22"
+  },
+  {
+    "id": "CVE-2024-0019",
+    "summary": "SSRF in HTTP client in component 19.",
+    "cvss": 5.1,
+    "cwe": "CWE-918"
+  },
+  {
+    "id": "CVE-2024-0020",
+    "summary": "Authentication bypass in component 20.",
+    "cvss": 6.2,
+    "cwe": "CWE-287"
+  },
+  {
+    "id": "CVE-2024-0021",
+    "summary": "SQL injection vulnerability in component 21.",
+    "cvss": 7.3,
+    "cwe": "CWE-89"
+  },
+  {
+    "id": "CVE-2024-0022",
+    "summary": "Cross-site scripting in component 22.",
+    "cvss": 8.4,
+    "cwe": "CWE-79"
+  },
+  {
+    "id": "CVE-2024-0023",
+    "summary": "Remote code execution in component 23.",
+    "cvss": 9.5,
+    "cwe": "CWE-502"
+  },
+  {
+    "id": "CVE-2024-0024",
+    "summary": "Hardcoded credentials in component 24.",
+    "cvss": 4.0,
+    "cwe": "CWE-798"
+  },
+  {
+    "id": "CVE-2024-0025",
+    "summary": "Path traversal in component 25.",
+    "cvss": 5.1,
+    "cwe": "CWE-22"
+  },
+  {
+    "id": "CVE-2024-0026",
+    "summary": "SSRF in HTTP client in component 26.",
+    "cvss": 6.2,
+    "cwe": "CWE-918"
+  },
+  {
+    "id": "CVE-2024-0027",
+    "summary": "Authentication bypass in component 27.",
+    "cvss": 7.3,
+    "cwe": "CWE-287"
+  },
+  {
+    "id": "CVE-2024-0028",
+    "summary": "SQL injection vulnerability in component 28.",
+    "cvss": 8.4,
+    "cwe": "CWE-89"
+  },
+  {
+    "id": "CVE-2024-0029",
+    "summary": "Cross-site scripting in component 29.",
+    "cvss": 9.5,
+    "cwe": "CWE-79"
+  },
+  {
+    "id": "CVE-2024-0030",
+    "summary": "Remote code execution in component 30.",
+    "cvss": 4.0,
+    "cwe": "CWE-502"
+  },
+  {
+    "id": "CVE-2024-0031",
+    "summary": "Hardcoded credentials in component 31.",
+    "cvss": 5.1,
+    "cwe": "CWE-798"
+  },
+  {
+    "id": "CVE-2024-0032",
+    "summary": "Path traversal in component 32.",
+    "cvss": 6.2,
+    "cwe": "CWE-22"
+  },
+  {
+    "id": "CVE-2024-0033",
+    "summary": "SSRF in HTTP client in component 33.",
+    "cvss": 7.3,
+    "cwe": "CWE-918"
+  },
+  {
+    "id": "CVE-2024-0034",
+    "summary": "Authentication bypass in component 34.",
+    "cvss": 8.4,
+    "cwe": "CWE-287"
+  },
+  {
+    "id": "CVE-2024-0035",
+    "summary": "SQL injection vulnerability in component 35.",
+    "cvss": 9.5,
+    "cwe": "CWE-89"
+  },
+  {
+    "id": "CVE-2024-0036",
+    "summary": "Cross-site scripting in component 36.",
+    "cvss": 4.0,
+    "cwe": "CWE-79"
+  },
+  {
+    "id": "CVE-2024-0037",
+    "summary": "Remote code execution in component 37.",
+    "cvss": 5.1,
+    "cwe": "CWE-502"
+  },
+  {
+    "id": "CVE-2024-0038",
+    "summary": "Hardcoded credentials in component 38.",
+    "cvss": 6.2,
+    "cwe": "CWE-798"
+  },
+  {
+    "id": "CVE-2024-0039",
+    "summary": "Path traversal in component 39.",
+    "cvss": 7.3,
+    "cwe": "CWE-22"
+  },
+  {
+    "id": "CVE-2024-0040",
+    "summary": "SSRF in HTTP client in component 40.",
+    "cvss": 8.4,
+    "cwe": "CWE-918"
+  },
+  {
+    "id": "CVE-2024-0041",
+    "summary": "Authentication bypass in component 41.",
+    "cvss": 9.5,
+    "cwe": "CWE-287"
+  },
+  {
+    "id": "CVE-2024-0042",
+    "summary": "SQL injection vulnerability in component 42.",
+    "cvss": 4.0,
+    "cwe": "CWE-89"
+  },
+  {
+    "id": "CVE-2024-0043",
+    "summary": "Cross-site scripting in component 43.",
+    "cvss": 5.1,
+    "cwe": "CWE-79"
+  },
+  {
+    "id": "CVE-2024-0044",
+    "summary": "Remote code execution in component 44.",
+    "cvss": 6.2,
+    "cwe": "CWE-502"
+  },
+  {
+    "id": "CVE-2024-0045",
+    "summary": "Hardcoded credentials in component 45.",
+    "cvss": 7.3,
+    "cwe": "CWE-798"
+  },
+  {
+    "id": "CVE-2024-0046",
+    "summary": "Path traversal in component 46.",
+    "cvss": 8.4,
+    "cwe": "CWE-22"
+  },
+  {
+    "id": "CVE-2024-0047",
+    "summary": "SSRF in HTTP client in component 47.",
+    "cvss": 9.5,
+    "cwe": "CWE-918"
+  },
+  {
+    "id": "CVE-2024-0048",
+    "summary": "Authentication bypass in component 48.",
+    "cvss": 4.0,
+    "cwe": "CWE-287"
+  },
+  {
+    "id": "CVE-2024-0049",
+    "summary": "SQL injection vulnerability in component 49.",
+    "cvss": 5.1,
+    "cwe": "CWE-89"
+  },
+  {
+    "id": "CVE-2024-0050",
+    "summary": "Cross-site scripting in component 50.",
+    "cvss": 6.2,
+    "cwe": "CWE-79"
+  }
+]

@@ -1,0 +1,69 @@
+name: Semgrep → Copilot ingest
+
+# Manual or scheduled: scan repo then POST to copilot API (mock LLM in CI).
+on:
+  workflow_dispatch:
+    inputs:
+      run_triage:
+        description: Run full triage (slower)
+        type: boolean
+        default: true
+  schedule:
+    - cron: "0 6 * * 1"  # Mondays 06:00 UTC
+
+jobs:
+  scan-and-ingest:
+    runs-on: ubuntu-latest
+    env:
+      APP_ENV: development
+      LLM_MOCK_MODE: "true"
+      EMBEDDING_MOCK_MODE: "true"
+      VECTOR_STORE_BACKEND: memory
+      LANGFUSE_ENABLED: "false"
+      API_KEY: ci-test-key
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Set up Python
+        run: uv python install 3.11
+
+      - name: Install dependencies
+        run: uv sync --all-extras
+
+      - name: Semgrep scan
+        uses: semgrep/semgrep-action@v1
+        with:
+          config: p/python
+        continue-on-error: true
+
+      - name: Run Semgrep JSON export
+        run: |
+          uv run pip install semgrep
+          semgrep scan --config p/python --json -o semgrep_report.json src tests || true
+          if [ ! -s semgrep_report.json ]; then
+            cp data/sample_findings/semgrep_sample.json semgrep_report.json
+            echo "No findings — using sample report for ingest demo"
+          fi
+
+      - name: Start API and ingest
+        env:
+          COPILOT_URL: http://127.0.0.1:8000
+          COPILOT_API_KEY: ci-test-key
+        run: |
+          uv run uvicorn src.api.main:app --host 127.0.0.1 --port 8000 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health && break; sleep 1; done
+          TRIAGE_FLAG="--run-triage"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.run_triage }}" = "false" ]; then
+            TRIAGE_FLAG=""
+          fi
+          uv run python scripts/post_ingest.py semgrep_report.json $TRIAGE_FLAG
+
+      - name: Upload Semgrep report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: semgrep-report
+          path: semgrep_report.json

@@ -1,0 +1,7 @@
+[
+  {"id": "OWASP-A01", "title": "Broken Access Control", "text": "Restrict access by default. Deny by default. Enforce authorization on every request."},
+  {"id": "OWASP-A03", "title": "Injection", "text": "Use parameterized queries, ORM, input validation. Never concatenate user input into SQL."},
+  {"id": "OWASP-A07", "title": "Identification and Authentication Failures", "text": "Implement MFA, secure session management, no default credentials."},
+  {"id": "OWASP-XSS", "title": "XSS Prevention", "text": "Encode output contextually. Use CSP. Avoid |safe filters on user content."},
+  {"id": "OWASP-SECRETS", "title": "Secrets Management", "text": "Never commit secrets. Use vault/KMS. Rotate credentials. Scan repos with Gitleaks."}
+]

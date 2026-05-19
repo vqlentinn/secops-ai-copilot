@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+.env
+.env.local
+*.egg-info/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.hypothesis/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Project data & runtime
+data/qdrant_storage/
+data/langfuse/
+*.db
+*.sqlite3
+.langgraph_api/
+checkpoints/
+
+# Models cache (large)
+.cache/
+models/
+data/hf_cache/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.docker/
+
+# Secrets
+*.pem
+credentials.json
+secrets/
+
+# Eval artifacts
+eval_results/report.json
+reports/

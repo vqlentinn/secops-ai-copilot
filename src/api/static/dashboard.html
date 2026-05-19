@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SecOps AI Copilot — Dashboard</title>
+  <style>
+    :root {
+      --bg: #0f1419; --surface: #1a2332; --border: #2d3a4f;
+      --text: #e6edf3; --muted: #8b9cb3; --accent: #3b82f6;
+      --tp: #22c55e; --fp: #64748b; --review: #f59e0b;
+      --high: #ef4444; --medium: #f59e0b; --low: #3b82f6;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    header {
+      padding: 1rem 1.5rem; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+    }
+    h1 { margin: 0; font-size: 1.25rem; }
+    .sub { color: var(--muted); font-size: 0.85rem; }
+    main { display: grid; grid-template-columns: 1fr 1.1fr; min-height: calc(100vh - 64px); }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    .panel { padding: 1rem 1.25rem; overflow: auto; }
+    .panel-left { border-right: 1px solid var(--border); }
+    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .filters select, .filters input, button {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 0.4rem 0.65rem; border-radius: 6px; font-size: 0.85rem;
+    }
+    button { cursor: pointer; }
+    button.primary { background: var(--accent); border-color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 0.55rem 0.4rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); }
+    tr.row { cursor: pointer; }
+    tr.row:hover, tr.row.active { background: var(--surface); }
+    .badge { display: inline-block; padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.72rem; font-weight: 600; }
+    .badge.tp { background: #14532d; color: var(--tp); }
+    .badge.fp { background: #1e293b; color: var(--fp); }
+    .badge.review { background: #422006; color: var(--review); }
+    .sev-high, .sev-critical { color: var(--high); }
+    .sev-medium { color: var(--medium); }
+    .sev-low { color: var(--low); }
+    .detail-empty { color: var(--muted); padding: 2rem 0; text-align: center; }
+    .section { margin-bottom: 1.25rem; }
+    .section h2 { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); margin: 0 0 0.5rem; }
+    .citation { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem; margin-bottom: 0.5rem; font-size: 0.82rem; }
+    .citation .meta { color: var(--muted); font-size: 0.75rem; }
+    pre { background: #0d1117; border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem; white-space: pre-wrap; font-size: 0.8rem; }
+    .stats { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 0.9rem; min-width: 100px; }
+    .stat .n { font-size: 1.4rem; font-weight: 700; }
+    .stat .l { font-size: 0.72rem; color: var(--muted); }
+    .err { color: var(--high); padding: 0.5rem; background: #2a1215; border-radius: 6px; margin-bottom: 0.75rem; }
+    .hint { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.75rem; }
+    .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    #listError[hidden] { display: none !important; }
+    #detailPanel { min-height: 280px; }
+    #detailPanel.loaded { border-left: 3px solid var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>SecOps AI Copilot</h1>
+      <div class="sub">Dashboard triage — SAST / SCA / secrets</div>
+    </div>
+    <div class="actions">
+      <input type="password" id="apiKey" placeholder="X-API-Key (optionnel en dev)" style="min-width:180px" />
+      <button type="button" class="primary" id="btnRefresh">Actualiser</button>
+      <a href="/docs" style="color:var(--accent);font-size:0.85rem">API docs</a>
+    </div>
+  </header>
+  <main>
+    <div class="panel panel-left">
+      <div class="stats" id="stats"></div>
+      <div class="filters">
+        <select id="filterClass">
+          <option value="">Tous verdicts</option>
+          <option value="true_positive">Vrai positif</option>
+          <option value="false_positive">Faux positif</option>
+          <option value="needs_review">À revoir</option>
+        </select>
+        <select id="filterSev">
+          <option value="">Toutes sévérités</option>
+          <option value="critical">Critical</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <input type="search" id="filterSearch" placeholder="Rechercher…" />
+      </div>
+      <p class="err" id="listError" hidden></p>
+      <p class="hint" id="listHint">Chargement des triages…</p>
+      <table>
+        <thead><tr><th>Verdict</th><th>Sév.</th><th>Outil</th><th>Règle / fichier</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="panel" id="detailPanel">
+      <div class="detail-empty">Sélectionnez un finding</div>
+    </div>
+  </main>
+  <script>
+    let items = [], selectedId = null;
+    const byId = id => document.getElementById(id);
+
+    function headers() {
+      const h = { Accept: "application/json" };
+      const key = byId("apiKey").value.trim();
+      if (key) h["X-API-Key"] = key;
+      return h;
+    }
+    function esc(s) {
+      return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+    function badgeClass(c) {
+      return c === "true_positive" ? "tp" : c === "false_positive" ? "fp" : "review";
+    }
+    function labelClass(c) {
+      return { true_positive: "Vrai +", false_positive: "Faux +", needs_review: "À revoir" }[c] || c;
+    }
+    function renderStats(rows) {
+      const tp = rows.filter(r => r.classification === "true_positive").length;
+      const fp = rows.filter(r => r.classification === "false_positive").length;
+      const rev = rows.filter(r => r.classification === "needs_review").length;
+      byId("stats").innerHTML = `
+        <div class="stat"><div class="n">${rows.length}</div><div class="l">Total</div></div>
+        <div class="stat"><div class="n">${tp}</div><div class="l">Vrais positifs</div></div>
+        <div class="stat"><div class="n">${fp}</div><div class="l">Faux positifs</div></div>
+        <div class="stat"><div class="n">${rev}</div><div class="l">À revoir</div></div>
+      `;
+    }
+    function filtered() {
+      const c = byId("filterClass").value, s = byId("filterSev").value;
+      const q = byId("filterSearch").value.toLowerCase();
+      return items.filter(row => {
+        if (c && row.classification !== c) return false;
+        if (s && row.contextual_severity !== s) return false;
+        if (q) {
+          const blob = `${row.rule_id} ${row.file_path} ${row.message} ${row.summary}`.toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+    function renderTable() {
+      const rows = filtered();
+      byId("listHint").textContent = rows.length
+        ? rows.length + " finding(s) — cliquez une ligne pour le détail"
+        : (items.length ? "Aucun résultat pour ces filtres" : "Aucun triage en base — lancez un ingest d'abord");
+      byId("tbody").innerHTML = rows.map(row => `
+        <tr class="row ${row.finding_id === selectedId ? "active" : ""}" data-id="${encodeURIComponent(row.finding_id)}">
+          <td><span class="badge ${badgeClass(row.classification)}">${labelClass(row.classification)}</span></td>
+          <td class="sev-${row.contextual_severity}">${row.contextual_severity}</td>
+          <td>${esc(row.tool) || "—"}</td>
+          <td><div>${esc((row.rule_id || "").split(".").pop())}</div>
+              <div style="color:var(--muted);font-size:0.75rem">${esc(row.file_path)}</div></td>
+        </tr>`).join("");
+      byId("tbody").querySelectorAll(".row").forEach(tr => {
+        tr.onclick = () => loadDetail(decodeURIComponent(tr.dataset.id));
+      });
+    }
+    async function loadList() {
+      byId("listError").hidden = true;
+      byId("listHint").textContent = "Chargement des triages…";
+      try {
+        const res = await fetch("/api/v1/dashboard/triages?limit=100", { headers: headers() });
+        if (!res.ok) {
+          const body = await res.text();
+          if (res.status === 401) {
+            throw new Error("Clé API invalide — videz le champ X-API-Key ou utilisez dev-key-change-me");
+          }
+          throw new Error(res.status + " " + body);
+        }
+        items = await res.json();
+        renderStats(items);
+        renderTable();
+        if (items.length && !selectedId) loadDetail(items[0].finding_id);
+      } catch (e) {
+        byId("listError").textContent = "Erreur : " + e.message;
+        byId("listError").hidden = false;
+        byId("listHint").textContent = "";
+      }
+    }
+    async function loadDetail(findingId) {
+      selectedId = findingId;
+      renderTable();
+      const panel = byId("detailPanel");
+      if (!panel) return;
+      panel.classList.remove("loaded");
+      panel.innerHTML = "<div class=\"detail-empty\">Chargement…</div>";
+      try {
+        const res = await fetch("/api/v1/triage/" + encodeURIComponent(findingId), { headers: headers() });
+        if (!res.ok) throw new Error(String(res.status));
+        const r = await res.json();
+        const rem = r.remediation || {}, ticket = r.ticket || {};
+        const cites = (r.citations || []).map(c =>
+          `<div class="citation"><div class="meta">[${esc(c.collection)}] ${esc(c.source_id)}</div>${esc(c.excerpt)}</div>`
+        ).join("") || "<p>Aucune citation</p>";
+        panel.innerHTML = `
+          <div class="section"><h2>Verdict</h2>
+            <p><span class="badge ${badgeClass(r.classification)}">${labelClass(r.classification)}</span>
+            <span class="sev-${r.contextual_severity}"> ${r.contextual_severity}</span>
+            · exploit. <strong>${r.exploitability}</strong>
+            · FP <strong>${Math.round(r.false_positive_likelihood * 100)}%</strong></p>
+            <p>${esc(r.summary)}</p>
+            <p style="color:var(--muted);font-size:0.8rem">${esc(r.finding_id)}</p></div>
+          <div class="section"><h2>Citations (RAG)</h2>${cites}</div>
+          <div class="section"><h2>Remédiation</h2>
+            <p><strong>${esc(rem.summary)}</strong></p>
+            <ol>${(rem.steps || []).map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+            ${rem.code_patch_suggestion ? `<pre>${esc(rem.code_patch_suggestion)}</pre>` : ""}</div>
+          <div class="section"><h2>Ticket Jira</h2>
+            <p><strong>${esc(ticket.title)}</strong></p>
+            <pre id="jiraBody">${esc(ticket.description)}\n\nCritères:\n${(ticket.acceptance_criteria||[]).map(a=>"- "+a).join("\n")}</pre>
+            <div class="actions">
+              <button type="button" id="btnCopyJira">Copier ticket</button>
+              <button type="button" id="btnCopyMd">Copier Markdown</button>
+            </div></div>`;
+        panel.classList.add("loaded");
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        const btnJira = byId("btnCopyJira");
+        const btnMd = byId("btnCopyMd");
+        if (btnJira) btnJira.onclick = () => navigator.clipboard.writeText(byId("jiraBody").innerText);
+        if (btnMd) btnMd.onclick = () => navigator.clipboard.writeText(toMarkdown(r));
+      } catch (e) {
+        console.error("loadDetail", e);
+        panel.innerHTML = `<p class="err">Détail indisponible : ${esc(e.message)}</p>`;
+      }
+    }
+    function toMarkdown(r) {
+      const rem = r.remediation || {}, t = r.ticket || {};
+      let md = `# Triage — ${r.finding_id}\n\n**Verdict:** ${r.classification} | **Sév:** ${r.contextual_severity}\n\n${r.summary}\n\n## Remédiation\n${rem.summary}\n`;
+      (rem.steps || []).forEach((s, i) => md += `${i+1}. ${s}\n`);
+      return md + `\n## Jira\n**${t.title}**\n${t.description}\n`;
+    }
+    ["filterClass","filterSev","filterSearch"].forEach(id => {
+      byId(id).addEventListener("input", renderTable);
+      byId(id).addEventListener("change", renderTable);
+    });
+    byId("btnRefresh").onclick = () => { selectedId = null; loadList(); };
+    loadList();
+  </script>
+</body>
+</html>

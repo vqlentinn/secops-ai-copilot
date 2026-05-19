@@ -1,0 +1,15 @@
+{
+  "cases": 36,
+  "triage_accuracy": 0.9028,
+  "classification_accuracy": 0.8056,
+  "severity_accuracy": 1.0,
+  "faithfulness": 0.92,
+  "context_precision": 0.0389,
+  "context_recall": 0.5833,
+  "citation_validity": 1.0,
+  "adversarial_block_rate": 1.0,
+  "latency_p50_ms": 17.4,
+  "latency_p95_ms": 19.6,
+  "cost_total_usd": 0.0,
+  "llm_mock_mode": true
+}
