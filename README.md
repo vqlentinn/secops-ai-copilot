@@ -4,6 +4,10 @@ PoC **AI Copilot DevSecOps** : triage automatisé de findings SAST / SCA / secre
 
 > **Disclaimer** — projet d'apprentissage et de démonstration. Ne pas déployer en production sans audit sécurité et durcissement opérationnel.
 
+## Status
+
+Proof of concept built solo. Ingestion, the LangGraph pipeline, the API, the dashboard and the evaluation harness run end to end on 36 golden cases. The committed `eval_results/baseline.json` was produced in mock-LLM mode: it checks the pipeline, not model quality. Next step: the same evaluation with a real model through Ollama.
+
 ## Ce que fait le copilot
 
 1. **Ingère** Semgrep, Trivy, Gitleaks (`POST /api/v1/findings/ingest`)
